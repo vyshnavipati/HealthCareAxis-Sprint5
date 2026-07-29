@@ -1,11 +1,10 @@
 ﻿@page "/admin-token-login"
+@layout AuthLayout
 
-@using AdminWebApp.Auth
 @using Microsoft.JSInterop
 
 @inject NavigationManager Nav
 @inject IJSRuntime JS
-@inject CustomAuthStateProvider AuthStateProvider
 
 <p>Signing you in...</p>
 
@@ -45,12 +44,10 @@
                 refreshToken);
         }
 
-        AuthStateProvider.NotifyUserLoggedIn(
-            accessToken);
-
         Nav.NavigateTo(
-            "dashboard",
-             replace: true);
+            "/blazor/dashboard",
+            forceLoad: true,
+            replace: true);
     }
 
     private static string GetQueryValue(
